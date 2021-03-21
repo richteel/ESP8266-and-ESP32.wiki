@@ -11,4 +11,4 @@ Changes were made to fix the following errors:
 * Fix limitation of 256 photos on reset
 
 References for fixes
-* Post by RIN67630 on Jan 27, 2020, 11:52 pm at [https://forum.arduino.cc/index.php?topic=661190.0](https://forum.arduino.cc/index.php?topic=661190.0)
+* Post by RIN67630 on Jan 27, 2020, 11:52 pm at [https://forum.arduino.cc/index.php?topic=661190.0](https://forum.arduino.cc/index.php?topic=661190.0)<br /> <i>NOTE: The ESP32 EEPROM library does not contain methods eeprom_read_block and eeprom_write_block so the code was modified from the example in the post.</i>
