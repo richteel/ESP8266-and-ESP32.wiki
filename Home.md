@@ -6,9 +6,47 @@ I purchased some ESP32-CAM modules so I decided to pickup the book <u>Electronic
 # Chapter 2 Code Listing 2-1
 After investigating why the code was not working as expected, it was found that the authors apparently have the line endings in their Arduino IDE Serial Monitor set to "No line ending", while the default is "Newline". Upon further investigating their code, it was found that the maximum number of photos that the sketch will support without overwriting on reset is 256. The authors make reference of using it to capture 3,000 photos to make a stop motion video but the pictures will be overwritten on reset with the code as listed.
 
-Changes were made to fix the following errors:
+## Changes were made to fix the following errors:
 * Support for Arduino IDE Serial Monitor line ending setting other than "No line ending" and non-numeric input
 * Fix limitation of 256 photos on reset
 
-References for fixes
+## References for fixes
 * Post by RIN67630 on Jan 27, 2020, 11:52 pm at [https://forum.arduino.cc/index.php?topic=661190.0](https://forum.arduino.cc/index.php?topic=661190.0)<br /> <i>NOTE: The ESP32 EEPROM library does not contain methods eeprom_read_block and eeprom_write_block so the code was modified from the example in the post.</i>
+
+## Serial output prior to changes
+
+## Serial output after changes
+<pre>17:37:32.193 -> Picture filename: /picture517.jpg
+17:37:34.415 -> Picture filename: /picture518.jpg
+17:37:36.629 -> Picture filename: /picture519.jpg
+
+--- Performed Reset ---
+
+17:37:37.390 -> ets Jun  8 2016 00:22:57
+17:37:37.390 -> 
+17:37:37.390 -> rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+17:37:37.390 -> configsip: 0, SPIWP:0xee
+17:37:37.390 -> clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+17:37:37.390 -> mode:DIO, clock div:1
+17:37:37.390 -> load:0x3fff0018,len:4
+17:37:37.390 -> load:0x3fff001c,len:1216
+17:37:37.390 -> ho 0 tail 12 room 4
+17:37:37.390 -> load:0x40078000,len:9720
+17:37:37.390 -> ho 0 tail 12 room 4
+17:37:37.390 -> load:0x40080400,len:6352
+17:37:37.390 -> entry 0x400806b8
+17:37:38.959 -> 
+17:37:38.959 -> 
+17:37:38.959 -> enter number of required photos
+17:37:38.959 -> 
+17:37:38.959 -> 
+17:37:38.959 -> settling down for 2s
+17:37:40.948 -> initialising camera, then take photos
+17:37:41.234 -> SD card type: SDHC
+17:37:41.234 -> settings.eepromInit = 1
+17:37:41.280 -> settings.SDpics = 519
+17:37:49.642 -> will take 2 photos
+17:37:50.639 -> warning value is not a number
+17:37:50.927 -> Picture filename: /picture520.jpg
+17:37:53.159 -> Picture filename: /picture521.jpg
+</pre>
