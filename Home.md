@@ -14,6 +14,36 @@ After investigating why the code was not working as expected, it was found that 
 * Post by RIN67630 on Jan 27, 2020, 11:52 pm at [https://forum.arduino.cc/index.php?topic=661190.0](https://forum.arduino.cc/index.php?topic=661190.0)<br /> <i>NOTE: The ESP32 EEPROM library does not contain methods eeprom_read_block and eeprom_write_block so the code was modified from the example in the post.</i>
 
 ## Serial output prior to changes
+<pre>18:06:43.681 -> Picture filename: /picture260.jpg
+18:06:45.825 -> Picture filename: /picture261.jpg
+18:06:47.965 -> Picture filename: /picture262.jpg
+
+--- Performed Reset ---
+
+18:07:01.967 -> ets Jun  8 2016 00:22:57
+18:07:02.015 -> 
+18:07:02.015 -> rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+18:07:02.015 -> configsip: 0, SPIWP:0xee
+18:07:02.015 -> clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+18:07:02.015 -> mode:DIO, clock div:1
+18:07:02.015 -> load:0x3fff0018,len:4
+18:07:02.015 -> load:0x3fff001c,len:1216
+18:07:02.015 -> ho 0 tail 12 room 4
+18:07:02.015 -> load:0x40078000,len:9720
+18:07:02.015 -> ho 0 tail 12 room 4
+18:07:02.015 -> load:0x40080400,len:6352
+18:07:02.015 -> entry 0x400806b8
+18:07:03.562 -> 
+18:07:03.562 -> 
+18:07:03.562 -> enter number of required photos
+18:07:03.562 -> 
+18:07:03.562 -> 
+18:07:03.562 -> settling down for 2s
+18:07:05.592 -> initialising camera, then take photos
+18:07:05.870 -> SD card type: SDHC
+18:07:23.569 -> Picture filename: /picture7.jpg
+18:07:25.725 -> Picture filename: /picture8.jpg
+</pre>
 
 ## Serial output after changes
 <pre>17:37:32.193 -> Picture filename: /picture517.jpg
